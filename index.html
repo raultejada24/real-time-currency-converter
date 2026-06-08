@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Convert currencies with current international exchange rates."
+    >
+    <title>Nominal - Currency Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Nominal home">
+        <span class="brand-icon" aria-hidden="true">N</span>
+        <span>Nominal</span>
+      </a>
+      <div class="market-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Live reference rates</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">International currency desk</p>
+          <h1 id="page-title">Know what your money is worth.</h1>
+          <p class="hero-description">
+            Clear conversions using the latest available international reference rates.
+          </p>
+
+          <div class="hero-meta" aria-label="Application details">
+            <div>
+              <strong>15</strong>
+              <span>Common currencies</span>
+            </div>
+            <div>
+              <strong>Live</strong>
+              <span>Rate data</span>
+            </div>
+            <div>
+              <strong>Zero</strong>
+              <span>Account required</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="converter-card" aria-labelledby="converter-title">
+          <div class="card-header">
+            <div>
+              <p class="card-kicker">Currency converter</p>
+              <h2 id="converter-title">Make a conversion</h2>
+            </div>
+            <span class="card-number">01</span>
+          </div>
+
+          <form id="converter-form">
+            <label class="field-label" for="amount">Amount</label>
+            <div class="amount-field">
+              <span id="amount-code">EUR</span>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                value="1000"
+                min="0.01"
+                max="1000000000000"
+                step="any"
+                inputmode="decimal"
+                required
+              >
+            </div>
+
+            <div class="quick-amounts" aria-label="Quick amounts">
+              <button type="button" data-amount="100">100</button>
+              <button type="button" data-amount="500">500</button>
+              <button type="button" data-amount="1000">1,000</button>
+              <button type="button" data-amount="5000">5,000</button>
+            </div>
+
+            <div class="currency-row">
+              <div class="select-field">
+                <label class="field-label" for="from-currency">From</label>
+                <select id="from-currency" name="from" aria-label="Source currency"></select>
+              </div>
+
+              <button class="swap-button" id="swap-button" type="button" aria-label="Swap currencies">
+                <span aria-hidden="true">&#8646;</span>
+              </button>
+
+              <div class="select-field">
+                <label class="field-label" for="to-currency">To</label>
+                <select id="to-currency" name="to" aria-label="Target currency"></select>
+              </div>
+            </div>
+
+            <button class="convert-button" id="convert-button" type="submit">
+              <span>Convert now</span>
+              <span aria-hidden="true">+</span>
+            </button>
+          </form>
+
+          <div class="result-panel" id="result-panel" aria-live="polite">
+            <p class="result-label">Converted amount</p>
+            <p class="result-value">
+              <span id="result-amount">--</span>
+              <span id="result-code">USD</span>
+            </p>
+            <div class="rate-details">
+              <span id="rate-text">Fetching the latest rate...</span>
+              <span id="rate-date">--</span>
+            </div>
+          </div>
+
+          <p class="error-message" id="error-message" role="alert"></p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Rates provided by Frankfurter</span>
+      <span>Reference data may update on working days</span>
+    </footer>
+  </body>
+</html>

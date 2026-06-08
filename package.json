@@ -1,0 +1,10 @@
+{
+  "name": "real-time-currency-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A responsive currency converter using live exchange rates.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  }
+}
